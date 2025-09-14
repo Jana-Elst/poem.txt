@@ -1,0 +1,414 @@
+/* ------------------ disable reloading on drag top------------------*/
+html,
+body {
+    /* Disables pull-to-refresh but allows overscroll glow effects. */
+    /* documentatie: https: //developer.chrome.com/blog/overscroll-behavior?hl=nl */
+    overscroll-behavior-y: none;
+
+    height: 100%;
+    overflow: hidden;
+}
+
+/* ------------------ calibration ------------------*/
+.calibration__instruction {
+    min-height: 100dvh;
+    padding: var(--sp-s);
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+        "instruction"
+        "progress";
+}
+
+.calibration__text {
+    text-align: center;
+    font-size: var(--fs-1);
+
+    align-self: end;
+
+    position: relative;
+    padding: var(--sp-s) 0;
+}
+
+.calibration__text::before {
+    content: '';
+    background-image: url("../assets/arrow.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: top;
+    display: block;
+    /* Ensures it's properly rendered */
+    height: 20vh;
+    width: 100%;
+    top: calc(-20vh - var(--sp-s));
+    position: absolute;
+}
+
+.calibration__text p+p {
+    margin-top: var(--sp-s);
+}
+
+.calibration__button {
+    background-color: #FFF;
+    border: 1px solid #000;
+    border-radius: var(--br-s);
+
+    color: black;
+    font-size: var(--fs-2);
+}
+
+/* ------------------ calibration/progress ------------------*/
+.calibration__progress {
+    min-height: 100dvh;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+}
+
+.calibration__progress .calibration__text {
+    align-self: center;
+    position: relative;
+    background-color: #FFF;
+    padding: var(--sp-s);
+}
+
+.calibration__progress .calibration__text:before {
+    position: absolute;
+
+    height: 20rem;
+    width: 5rem;
+    top: -7.5rem;
+    left: calc(50% - 2.5rem);
+    z-index: -1;
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: top;
+}
+
+/* ------------------ play ------------------*/
+/* different styling containers */
+.play__container {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100dvh;
+}
+
+.play .play__container {
+    grid-template-rows: max-content 25vh 1fr max-content;
+}
+
+.playInput .play__container,
+.playCrazy .play__container {
+    grid-template-rows: max-content max-content 1fr;
+}
+
+/*--- input field ---*/
+.word-form {
+    justify-self: center;
+    align-self: center;
+    border-bottom: #000 solid 2px;
+
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.word-form__input {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+
+    justify-items: center;
+    align-items: start
+}
+
+.swipe {
+    text-align: center;
+    /* position: absolute; */
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.word-input {
+    border: none;
+    padding: var(--sp-2xs);
+    margin: 0;
+    border-radius: 0;
+
+    text-align: center;
+    font-size: var(--fs-1);
+    background-color: transparent;
+
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.word-input:focus {
+    outline: none;
+}
+
+/*--- nav top ---*/
+.nav-top {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--sp-s);
+}
+
+.nav-top .button {
+    border: transparent;
+    padding: 0;
+    align-self: flex-start;
+}
+
+.button--back::before {
+    content: "←";
+    margin-right: 0.5rem;
+}
+
+.button--calibration::after {
+    content: "compass_calibration";
+    margin-left: 0.5rem;
+    font-family: 'Material Symbols Outlined';
+}
+
+/* --- play/startscreen ---*/
+/* generate button */
+.button--generate {
+    background-color: black;
+    border-radius: var(--br-s);
+    color: white;
+    display: flex;
+
+    align-self: center;
+    justify-self: center;
+}
+
+.button--generate::after {
+    content: "shuffle";
+    margin-left: 0.5rem;
+    font-family: 'Material Symbols Outlined';
+    align-self: flex-end;
+}
+
+/* nav bottom */
+.nav-bottom {
+    display: grid;
+    grid-template-columns: 1fr max-content max-content;
+    gap: var(--sp-s);
+    padding: var(--sp-s);
+}
+
+.nav-bottom__undo {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    border: #000 1px solid;
+    border-radius: var(--br-s);
+}
+
+.nav-bottom__undo div {
+    background-color: black;
+}
+
+.button--undo {
+    border-radius: var(--br-s) 0 0 var(--br-s);
+    border: none;
+    background-color: transparent;
+}
+
+.button--redo {
+    border-radius: 0 var(--br-s) var(--br-s) 0;
+    border: none;
+    background-color: transparent;
+}
+
+.nav-bottom__delete,
+.nav-bottom__save {
+    border-radius: var(--br-s);
+}
+
+/* --- play/input ---*/
+.display-play_input:has(.play-input--settings),
+.display-play_input_crazy:has(.input__style--crazy) {
+    grid-row: 2;
+}
+
+.playInput .word-form,
+.playCrazy .word-form {
+    padding-top: var(--sp-m);
+    align-self: start;
+}
+
+.play-input--settings {
+    display: grid;
+    grid-template-columns: min-content 1fr;
+    grid-template-rows: max-content max-content;
+
+    grid-template-areas:
+        "input__font input__font"
+        "input__style button--crazy";
+
+    gap: var(--sp-s);
+    padding: var(--sp-s);
+}
+
+.input__font input,
+.input__style input {
+    display: none;
+}
+
+/* input font */
+.input__style--style {
+    grid-area: input__font;
+}
+
+.input__font {
+    display: grid;
+    grid-template-columns: repeat(5, max-content);
+    overflow: scroll;
+
+    border: solid 1px black;
+    border-radius: var(--br-s);
+    padding: var(--sp-m) calc(var(--sp-m) - var(--sp-s));
+}
+
+.input__font::-webkit-scrollbar {
+    display: none;
+}
+
+.input__font input+label {
+    padding: var(--sp-s);
+    border-radius: var(--br-s);
+    font-size: var(--fs-1);
+}
+
+.input__font input:checked+label {
+    background-color: black;
+    color: white;
+}
+
+/* input style */
+.input__style {
+    display: grid;
+    grid-template-columns: max-content 1px max-content 1px max-content;
+    border-radius: var(--br-s);
+    border: solid 1px black;
+
+    grid-area: input__style;
+}
+
+.input__style label {
+    padding: var(--sp-s) var(--sp-m);
+}
+
+.style-input__container {
+    min-height: 100%;
+    display: grid;
+    align-items: center;
+}
+
+.style-input__container:has(input:checked) {
+    background-color: black;
+    color: white;
+}
+
+.button--bold {
+    border-radius: var(--br-s) 0 0 var(--br-s);
+}
+
+.button--underline {
+    border-radius: 0 var(--br-s) var(--br-s) 0;
+}
+
+
+.divider {
+    background-color: black;
+}
+
+/* button crazy */
+.button--crazy {
+    border-radius: var(--br-s);
+    border: solid 1px black;
+    padding: var(--sp-s);
+
+    grid-area: button--crazy;
+}
+
+/* andere buttons */
+.button--save {
+    color: white;
+    background-color: black;
+    border-radius: var(--br-s);
+    padding: var(--sp-s);
+}
+
+.button--shuffle {
+    border-radius: var(--br-s) var(--br-s) var(--br-s) 0;
+}
+
+/* --- input crazy --- */
+.playCrazy .input__style {
+    grid-template-columns: 1fr 1px 1fr;
+    text-align: center;
+    margin: var(--sp-s);
+}
+
+/* --- overlay remove --- */
+.pop-up {
+    display: grid;
+    min-height: 100dvh;
+    width: 100vw;
+    align-items: center;
+    position: absolute;
+
+    backdrop-filter: blur(10px);
+}
+
+.pop-up .container {
+    background-color: white;
+    border-radius: var(--br-s);
+    margin: var(--sp-s);
+    border: solid 1px black;
+}
+
+.pop-up .calibration__text::before {
+    background-image: none;
+}
+
+.pop-up__buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.pop-up__buttons button {
+    border: transparent;
+    border-top: 1px solid black;
+    background-color: transparent;
+}
+
+.pop-up__buttons .pop-up__button--left {
+    border-right: solid 1px black;
+}
+
+.delete__button--delete {
+    color: red;
+}
+
+.download__button--download {
+    color: green;
+}
+
+/* ------------------ show correct things ------------------*/
+.hidden {
+    display: none;
+}
+
+.start .display-start,
+.kalibration .display-kalibration,
+.kalibrationProgress .display-kalibrationProgress,
+.play .display-play,
+.playInput .display-play_input,
+.playCrazy .display-play_input_crazy {
+    display: block;
+}

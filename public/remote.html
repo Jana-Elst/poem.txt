@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- import fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/styleRemote.css">
+
+    <title>WebRTC</title>
+</head>
+
+<body>
+    <h1 class="visually-hidden">poem.txt</h1>
+
+    <!--------------- calibration --------------->
+    <!-- calibration start -->
+    <div class="hidden display-kalibration">
+        <div class="calibration__instruction">
+            <div class="calibration__text">
+                <p>Houd je GSM plat voor je uit.</p>
+                <p>Richt de pijl naar het middelpunt van je computerscherm.</p>
+            </div>
+            <button class="calibration__button">3, 2, 1 <span>start kalibratie</span></button>
+        </div>
+    </div>
+
+    <!--- calibration progress -->
+    <div class="hidden display-kalibrationProgress">
+        <div class="calibration__progress">
+            <p class="calibration__text">Aan het kalibreren, </br> houd je gsm goed stil.</p>
+        </div>
+    </div>
+
+    <!--------------- menu --------------->
+    <div class="hidden display-menu">
+        <ul>
+            <li><button>maak je eigen gedicht</button></li>
+            <li><button>maak een gedicht na</button></li>
+            <li><button>gallerij</button></li>
+        </ul>
+    </div>
+
+    <!--------------- play --------------->
+    <div class="hidden display-play display-play_input display-play_input_crazy">
+        <div class="play__container playForm" id="playForm" method="post" action="">
+            <!-- play - home -->
+            <div class="hidden display-play">
+                <div class="nav-top">
+                    <div></div>
+                    <button class="button button--calibration">kalibreren</button>
+                </div>
+            </div>
+
+            <!-- play - input -->
+            <div class="hidden display-play_input display-play_input_crazy">
+                <div class="nav-top">
+                    <button class="button button--back">terug</button>
+                    <button class="button--save material-symbols-outlined">check</button>
+                </div>
+            </div>
+
+            <div class="word-form__input">
+                <div class="word-form">
+                    <input class="word-input" id="wordInput" type="text" name="wordInput"
+                        placeholder="type een woord" />
+                </div>
+                <div class="swipe swipe--word hidden display-play"><img class="swipe__img hidden"
+                        src="./assets/swipe.svg" alt=""></div>
+                <div class="swipe rotate--word display-play_input_crazy hidden"><img class="rotate__img"
+                        src="./assets/swipe.svg" alt=""></div>
+
+            </div>
+
+            <!-- play - home -->
+            <button class="hidden display-play button--generate">genereer woord</button>
+            <div class="hidden display-play">
+                <div class="nav-bottom">
+                    <div class="nav-bottom__undo">
+                        <button class="button--undo material-symbols-outlined">undo</button>
+                        <div></div>
+                        <button class="button--redo material-symbols-outlined">redo</button>
+                    </div>
+                    <button class="nav-bottom__delete material-symbols-outlined">delete</button>
+                    <button class="nav-bottom__save material-symbols-outlined">download</button>
+                </div>
+            </div>
+
+            <!-- play - input -->
+            <!-- play - input/standard -->
+
+            <div class="hidden display-play_input">
+                <div class="play-input--settings">
+                    <div class="input__style--style">
+                        <div class="input__font">
+                            <div>
+                                <input type="radio" name="font" id="sans-serif" value='"Inter", sans-serif' checked>
+                                <label for="sans-serif">sans serif</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="font" id="serif" value='"Tinos", serif'>
+                                <label for="serif">serif</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="font" id="old-style" value='"EB Garamond", serif'>
+                                <label for="old-style">old style</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="font" id="didone" value='"Playfair Display", serif'>
+                                <label for="didone">didone</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="font" id="grotesque" value='"Oswald", sans-serif'>
+                                <label for="grotesque">grotesque</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input__style">
+                        <div class="style-input__container button--bold">
+                            <input type="checkbox" id="bold" name="style" value="bold" />
+                            <label for="bold">B</label>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="style-input__container button--italic">
+                            <input type="checkbox" id="italic" name="style" value="italic" />
+                            <label for="italic">I</label>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="style-input__container button--underline">
+                            <input type="checkbox" id="underline" name="style" value="underline" />
+                            <label for="underline">U</label>
+                        </div>
+                    </div>
+                    <button class="button--crazy">make it crazy</button>
+                </div>
+            </div>
+
+
+            <!-- play - input/crazy -->
+            <div class="hidden display-play_input_crazy">
+                <div class="input__style input__style--crazy">
+                    <div class="style-input__container button--horizontal">
+                        <input type="checkbox" id="horizontal" name="flip" value="flipHorizontal" />
+                        <label for="horizontal">Flip horizontal</label>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="style-input__container button--vertical">
+                        <input type="checkbox" id="vertical" name="flip" value="flipVertical" />
+                        <label for="vertical">Flip vertical</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- play - pop-up/delete -->
+            <div class="hidden play__delete pop-up">
+                <div class="container">
+                    <p class="calibration__text">Weet je zeker dat je je gedicht wilt verwijderen?</p>
+                    <div class="delete__buttons pop-up__buttons">
+                        <button class="delete__button--cancel pop-up__button--left">Annuleren</button>
+                        <button class="delete__button--delete">Verwijderen</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- play - download -->
+            <div class="hidden play__download pop-up">
+                <div class="container">
+                    <p class="calibration__text">Download je kunstwerk op je smartphone.</p>
+                    <div class="download__buttons pop-up__buttons">
+                        <button class="download__button--cancel pop-up__button--left">Annuleren</button>
+                        <button class="download__button--download">Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- connect with dekstop -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simple-peer/9.11.1/simplepeer.min.js"
+        integrity="sha512-0f7Ahsuvr+/P2btTY4mZIw9Vl23lS6LY/Y7amdkmUg2dqsUF+cTe4QjWvj/NIBHJoGksOiqndKQuI9yzn2hB0g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <!-- draggable gsap plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Draggable.min.js"></script>
+
+    <!-- and import the JS -->
+    <script type="module" src="./js/remote.js"></script>
+</body>
+
+</html>

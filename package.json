@@ -1,0 +1,13 @@
+{
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.18.2",
+    "html-to-image": "^1.11.13",
+    "html2canvas": "^1.4.1",
+    "socket.io": "^4.7.4"
+  }
+}
